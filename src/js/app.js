@@ -3178,9 +3178,16 @@ async function init() {
   renderTopbar();
   renderView();
   setTimeout(() => {
-    renderBottomNav();
-    renderSidebar();
-    renderFooter();
+    if (window.innerWidth < 768) {
+      renderBottomNav();
+      setTimeout(renderSidebar, 60);
+    } else {
+      renderSidebar();
+      setTimeout(renderBottomNav, 60);
+    }
+    if (ui.lang !== APP_CONFIG.defaultLang) {
+      renderFooter();
+    }
   }, 0);
 
   document.addEventListener('compositionstart', () => { ui.isComposing = true; });
