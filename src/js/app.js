@@ -256,11 +256,11 @@ function getMonthDailyMetrics(monthKey) {
   );
 }
 
-function getMonthAggregate(monthKey, daily = null) {
+function getMonthAggregate(monthKey, daily = null, includeStreak = true) {
   const list = daily || getMonthDailyMetrics(monthKey);
   return aggregateMonthlyMetrics(list, {
     hourlyWage: ui.state.settings.hourlyWage,
-    leadingWorkStreak: getLeadingWorkStreak(monthKey),
+    leadingWorkStreak: includeStreak ? getLeadingWorkStreak(monthKey) : 0,
   });
 }
 
@@ -703,7 +703,7 @@ function renderRecorderView() {
   const pat = getPatternForDate(todayKey);
   const todayMetrics = calculateDailyMetrics(todayKey, rec, pat, ui.state.settings, todayKey);
   const monthDaily = getMonthDailyMetrics(currentMonth);
-  const monthAgg = getMonthAggregate(currentMonth, monthDaily);
+  const monthAgg = getMonthAggregate(currentMonth, monthDaily, false);
   const leaveSum = computePaidLeaveSummary(ui.state);
   const pendingCount = getPendingApprovalsCount();
   const closed = isMonthClosed(currentMonth);
@@ -3153,8 +3153,15 @@ function handleInitialUrlParams() {
 
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
-  window.addEventListener('load', () => {
+  const reg = () => {
     navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+  };
+  window.addEventListener('load', () => {
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(reg, { timeout: 2000 });
+    } else {
+      setTimeout(reg, 200);
+    }
   });
 }
 
@@ -3164,13 +3171,14 @@ async function init() {
     await ensureLangLoaded(ui.lang);
   }
   ui.state = loadUserState(ui.user.sub);
-  applyLangMeta();
   handleInitialUrlParams();
   syncSelfInTeam();
+  await new Promise((r) => setTimeout(r, 0));
+  applyLangMeta();
   renderTopbar();
   renderView();
-  renderBottomNav();
   setTimeout(() => {
+    renderBottomNav();
     renderSidebar();
     renderFooter();
   }, 0);
