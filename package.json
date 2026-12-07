@@ -1,0 +1,15 @@
+{
+  "name": "neon-time",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NEON TIME — Cloud-style attendance, timecard, shift, workflow, and labor-law compliance PWA inspired by KING OF TIME.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/calc.test.mjs",
+    "preview": "python3 -m http.server 4173 --directory dist --bind 127.0.0.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

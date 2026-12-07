@@ -1,0 +1,33 @@
+# NEON TIME
+
+> Modern, local-first, offline-capable cloud attendance & timecard management Progressive Web App (PWA) inspired by KING OF TIME, built for Japanese and multilingual teams.
+
+URL: https://github30.github.io/neon-time/
+Repository: https://github.com/GitHub30/neon-time
+Version: 1.0.0
+License: Free web application (static GitHub Pages PWA)
+Languages: Japanese (`ja`), English (`en`), Simplified Chinese (`zh`), Korean (`ko`), Vietnamese (`vi`)
+
+## Core Features
+
+- [My Recorder (Time Punching)](https://github30.github.io/neon-time/?view=recorder): One-tap Clock In, Clock Out, Break Start, Break End, IC Card / QR punch simulation, work location tags (Office / Remote / Direct / Trip), optional GPS geofencing, memo, project tag, and Web Audio chime feedback.
+- [Monthly Timecard](https://github30.github.io/neon-time/?view=timecard): Automatic daily & monthly calculation of regular, overtime (+25%), late-night 22:00–05:00 (+25%), and statutory holiday (+35%) hours, Japanese national holidays (2025–2027), overnight shift wrap-around, employee confirmation, monthly closing lock, UTF-8 BOM CSV export (formula-injection safe), and PDF/print stylesheet.
+- [Shift & Schedule Management](https://github30.github.io/neon-time/?view=schedule): Custom shift patterns (Standard, Early, Late, Flextime with core hours, Night shift, Day off, Statutory holiday), monthly calendar assignment, weekday bulk apply, team weekly shift matrix, and plan-vs-actual variance.
+- [Requests & Approval Workflow](https://github30.github.io/neon-time/?view=requests): Punch correction, overtime, leave, shift change, and direct commute requests. Approving a request automatically updates the timecard and deducts leave balances.
+- [Leave Management](https://github30.github.io/neon-time/?view=leave): Annual paid leave balance (full day, AM/PM half day, hourly up to 40h/yr), Japan Labor Standards Act Art. 39 mandatory 5-day paid leave progress meter, compensatory leave, substitute holidays, and special leave.
+- [Analytics & Article 36 Compliance](https://github30.github.io/neon-time/?view=analytics): Pure SVG daily hours chart, 6-month rolling overtime trend with 35h warning & 45h statutory cap lines, work-style donut chart, and 6-point compliance checklist.
+- [Team & Settings](https://github30.github.io/neon-time/?view=team): Real-time attendance status roster, configurable rounding rules (1/5/10/15 min), auto statutory break deduction, hourly wage estimator, office geofence settings, and JSON backup/restore.
+- [Guide & FAQ](https://github30.github.io/neon-time/?view=guide): Searchable documentation, labor-law calculation table, and FAQ.
+
+## Documentation
+
+- [Full LLM Documentation](https://github30.github.io/neon-time/llms-full.txt): Complete technical specification, labor-law formulas, data schema, security notes, and multilingual URL map.
+- [XML Sitemap](https://github30.github.io/neon-time/sitemap.xml): Canonical and localized URL index.
+
+## Multilingual Entry Points
+
+- [日本語 (Japanese)](https://github30.github.io/neon-time/)
+- [English](https://github30.github.io/neon-time/?lang=en)
+- [中文（简体）(Chinese)](https://github30.github.io/neon-time/?lang=zh)
+- [한국어 (Korean)](https://github30.github.io/neon-time/?lang=ko)
+- [Tiếng Việt (Vietnamese)](https://github30.github.io/neon-time/?lang=vi)

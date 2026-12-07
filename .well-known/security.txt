@@ -1,0 +1,4 @@
+Contact: https://github.com/GitHub30/neon-time/issues
+Preferred-Languages: ja, en
+Canonical: https://github30.github.io/neon-time/.well-known/security.txt
+Expires: 2027-12-07T00:00:00.000Z

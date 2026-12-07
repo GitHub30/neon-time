@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NEON TIME — クラウド勤怠管理・打刻・シフト・申請ワークフロー PWA</title>
+  <meta name="description" content="KING OF TIME風のモダンなクラウド勤怠管理アプリ。Myレコーダー打刻、GPS位置情報、月次タイムカード、シフト予実、申請承認、有給5日義務・36協定アラート、Google One Tap、5言語・オフラインPWAに完全対応。">
+  <meta name="keywords" content="勤怠管理, タイムカード, 打刻, クラウド勤怠, シフト管理, 36協定, 有給休暇, KING OF TIME風, Google One Tap, PWA, attendance tracker, timecard">
+  <meta name="author" content="NEON TIME">
+  <meta name="application-name" content="NEON TIME">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Canonical & Multilingual hreflang Alternates -->
+  <link rel="canonical" href="https://github30.github.io/neon-time/">
+  <link rel="alternate" hreflang="ja" href="https://github30.github.io/neon-time/">
+  <link rel="alternate" hreflang="en" href="https://github30.github.io/neon-time/?lang=en">
+  <link rel="alternate" hreflang="zh" href="https://github30.github.io/neon-time/?lang=zh">
+  <link rel="alternate" hreflang="ko" href="https://github30.github.io/neon-time/?lang=ko">
+  <link rel="alternate" hreflang="vi" href="https://github30.github.io/neon-time/?lang=vi">
+  <link rel="alternate" hreflang="x-default" href="https://github30.github.io/neon-time/">
+
+  <!-- AIO / GEO / LLMO Discovery Links (llmstxt.org) -->
+  <link rel="alternate" type="text/markdown" href="./llms.txt" title="NEON TIME LLM Summary (llms.txt)">
+  <link rel="alternate" type="text/markdown" href="./llms-full.txt" title="NEON TIME Full Documentation (llms-full.txt)">
+  <link rel="author" href="./humans.txt">
+
+  <!-- Open Graph Protocol (OGP) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NEON TIME">
+  <meta property="og:title" content="NEON TIME — クラウド勤怠管理・打刻・シフト・申請ワークフロー PWA">
+  <meta property="og:description" content="ワンタップ打刻、GPSジオフェンシング、月次タイムカード、シフト予実、申請承認、36協定・有給5日義務アラート、Google One Tap、5言語・フルスクリーンPWA対応のモダン勤怠管理アプリ。">
+  <meta property="og:url" content="https://github30.github.io/neon-time/">
+  <meta property="og:image" content="https://github30.github.io/neon-time/assets/og-image.png">
+  <meta property="og:image:secure_url" content="https://github30.github.io/neon-time/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NEON TIME クラウド勤怠管理 PWA のインターフェースと主要機能">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="vi_VN">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NEON TIME — クラウド勤怠管理・打刻・シフト・申請 PWA">
+  <meta name="twitter:description" content="KING OF TIME風の高速・多言語・フルスクリーンPWA勤怠管理。Google One Tap、36協定・有給5日義務トラッカー、CSV出力対応。">
+  <meta name="twitter:image" content="https://github30.github.io/neon-time/assets/og-image.png">
+  <meta name="twitter:image:alt" content="NEON TIME クラウド勤怠管理 PWA">
+
+  <!-- Fullscreen PWA & Icons -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#047857">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#047857">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1116">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NEON TIME">
+
+  <!-- Zero-FOUC Theme Bootstrap -->
+  <script>(function(){try{var s=localStorage.getItem('neontime_v1_theme');var d=s==='dark'||(!s&&matchMedia('(prefers-color-scheme:dark)').matches);var t=d?'dark':'light';var r=document.documentElement;r.setAttribute('data-theme',t);r.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]:not([media])');if(m)m.setAttribute('content',d?'#0b1116':'#047857');}catch(e){}})();</script>
+
+  <link rel="preload" as="script" href="./app.js">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./app.css">
+
+  <!-- Structured Data (SEO / AIO / AEO / GEO / LLMO): Schema.org @graph -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://github30.github.io/neon-time/#website",
+        "url": "https://github30.github.io/neon-time/",
+        "name": "NEON TIME",
+        "description": "KING OF TIME風のモダンなクラウド勤怠管理・打刻・シフト・申請承認PWA",
+        "inLanguage": ["ja", "en", "zh", "ko", "vi"],
+        "publisher": { "@id": "https://github30.github.io/neon-time/#org" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://github30.github.io/neon-time/#org",
+        "name": "NEON TIME",
+        "url": "https://github30.github.io/neon-time/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://github30.github.io/neon-time/assets/icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "sameAs": ["https://github.com/GitHub30/neon-time"]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://github30.github.io/neon-time/#app",
+        "name": "NEON TIME",
+        "url": "https://github30.github.io/neon-time/",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Time & Attendance Management",
+        "operatingSystem": "Web, iOS, Android, Windows, macOS, Linux",
+        "browserRequirements": "Requires a modern HTML5 browser with JavaScript enabled",
+        "softwareVersion": "1.0.0",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "inLanguage": ["ja", "en", "zh", "ko", "vi"],
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        },
+        "screenshot": [
+          "https://github30.github.io/neon-time/assets/screenshot-wide.png",
+          "https://github30.github.io/neon-time/assets/screenshot-narrow.png"
+        ],
+        "featureList": [
+          "One-tap My Recorder punching (Clock In, Clock Out, Break Start, Break End)",
+          "IC Card / QR punch simulation & optional Web Audio chime feedback",
+          "GPS geolocation punch capture with office geofence radius verification",
+          "Monthly timecard with overnight shift support & Japanese national holidays",
+          "Automatic regular, overtime (+25%), late-night 22:00-05:00 (+25%), and statutory holiday (+35%) calculations",
+          "Custom shift pattern builder, monthly calendar & plan-vs-actual variance",
+          "Approval workflow (punch correction, overtime, leave, shift change, direct commute) auto-applied to timecards",
+          "Annual paid leave ledger & Japan Labor Standards Act 5-day mandatory paid leave tracker",
+          "Article 36 (36協定) overtime compliance alerts (35h warn, 45h/mo, 360h/yr) with SVG charts",
+          "UTF-8 BOM CSV export with OWASP CSV formula-injection protection & print/PDF view",
+          "Google One Tap (FedCM) authentication & local-first per-user browser storage",
+          "Fullscreen installable offline-first PWA",
+          "5 languages (Japanese, English, Simplified Chinese, Korean, Vietnamese) with SVG flag selector",
+          "Light mode and Dark mode with WCAG AA/AAA contrast"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://github30.github.io/neon-time/#howto",
+        "name": "NEON TIMEで出退勤打刻から月次締めまで行う手順",
+        "description": "Google One Tapログイン、Myレコーダー打刻、申請承認、月次締め・CSV出力までの4ステップ。",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "1. ログイン / 体験開始",
+            "text": "右上のログインからGoogle One Tapでサインインするか、デモアカウント（従業員/管理者）ですぐに開始できます。"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "2. Myレコーダーで打刻",
+            "text": "勤務場所（オフィス/テレワーク/直行直帰/出張）を選び、出勤・休憩・退勤をワンタップで記録します。GPS測位やICカード模擬打刻も可能です。"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "3. 申請・承認とエラー解消",
+            "text": "打刻忘れや残業・有給は「申請・承認」タブから提出。管理者モードで承認するとタイムカードと有給残高に自動反映されます。"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "4. 勤怠確認・締め・CSV出力",
+            "text": "月末に「タイムカード」で内容を確認し、月次締めを実行。UTF-8 BOM付CSVまたは印刷/PDFで給与計算へ連携できます。"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://github30.github.io/neon-time/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "NEON TIMEはKING OF TIMEと同じように使えますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。Myレコーダーでの出退勤・休憩打刻、GPS位置情報記録、月次タイムカード自動集計、カスタムシフトパターンと予実管理、打刻修正・残業・休暇の申請承認ワークフロー、勤怠確認・月次締め、CSV出力、リアルタイム勤務状況確認まで、主要ワークフローを直感的なモダンUIで再現しています。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Google One Tapでログインするとデータはどこに保存されますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GitHub Pages上の静的PWAとして動作するため、Google One Tapはブラウザ内のIdentity Services (FedCM対応) でプロフィール（氏名・メール・アイコン・sub ID）を取得し、勤怠データは端末のlocalStorageへユーザー単位でローカル保存されます。外部サーバーへの送信は行いません。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "深夜22時〜翌朝5時をまたぐ夜勤シフトも正しく計算できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。退勤時刻が出勤時刻より前の場合は翌日終了（日跨ぎ）として自動判定し、22:00〜05:00の深夜労働時間から深夜帯の休憩時間を差し引いた正確な分数を算出します。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "オフライン環境やスマートフォンでもフルスクリーンPWAとして使えますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。Service Workerとmanifest.webmanifestにより、iOS/Android/PCのホーム画面に追加するとフルスクリーン（非対応OSではスタンドアロン）で起動し、オフライン中でも打刻・閲覧・CSV出力が可能です。"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://github30.github.io/neon-time/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "NEON TIME",
+            "item": "https://github30.github.io/neon-time/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a id="skip-link" class="skip-link" href="#main-view">メインコンテンツへスキップ</a>
+
+  <div id="app-shell" class="app-shell">
+    <aside class="sidebar" aria-label="メインナビゲーション">
+      <a class="brand-link" href="./">
+        <img class="brand-mark" src="./assets/favicon.svg" alt="" width="34" height="34" decoding="async">
+        <span class="brand-text">
+          <span class="brand-name">NEON TIME</span>
+          <span id="brand-sub" class="brand-sub">クラウド勤怠管理</span>
+        </span>
+      </a>
+      <nav id="sidebar-nav" class="sidebar-nav" aria-label="画面メニュー"></nav>
+      <div class="sidebar-footer">
+        <div id="sidebar-role"></div>
+      </div>
+    </aside>
+
+    <div id="drawer-backdrop" class="drawer-backdrop" data-action="close-drawer" hidden></div>
+
+    <div class="content-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="btn-menu" class="icon-pill icon-only btn-menu" data-action="toggle-drawer" aria-label="メニューを開く" aria-expanded="false">
+            <svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <a class="mobile-brand" href="./">
+            <img class="brand-mark" src="./assets/favicon.svg" alt="" width="28" height="28" decoding="async">
+            <span>NEON TIME</span>
+          </a>
+          <div id="topbar-context" class="topbar-context"></div>
+        </div>
+
+        <div class="topbar-right">
+          <div id="lang-dropdown-wrap" class="lang-wrap"></div>
+          <button type="button" id="btn-theme" class="icon-pill icon-only" data-action="toggle-theme" aria-label="ダークモードへ切替"></button>
+          <button type="button" id="btn-fullscreen" class="icon-pill icon-only hide-mobile" data-action="toggle-fullscreen" aria-label="フルスクリーン表示"></button>
+          <button type="button" id="btn-install" class="icon-pill" data-action="install-pwa" hidden></button>
+          <button type="button" id="btn-account" class="icon-pill acct-btn" data-action="open-auth" aria-label="ログイン"></button>
+        </div>
+      </header>
+
+      <div id="offline-banner" class="offline-banner" role="status" aria-live="polite" hidden></div>
+
+      <main id="main-view" class="main-view" tabindex="-1">
+        <!-- Static semantic fallback for instant first paint & non-JS crawlers (SEO/AIO/AEO/GEO/LLMO) -->
+        <div class="view-header">
+          <div>
+            <h1 id="page-title" class="page-title">Myレコーダー</h1>
+            <p class="page-sub">ワンタップ打刻・勤務状況・本日のタイムライン</p>
+          </div>
+        </div>
+        <noscript>
+          <section class="surface side-card">
+            <h2 class="card-title">JavaScriptを有効にしてください</h2>
+            <p class="body-copy">NEON TIMEはKING OF TIME風のクラウド勤怠管理・打刻・シフト・申請承認フルスクリーンPWAです。出退勤打刻、月次タイムカード集計、シフト管理、申請承認ワークフロー、Google One Tap、5言語切替を利用するにはJavaScriptを有効にしてください。</p>
+          </section>
+        </noscript>
+      </main>
+
+      <footer id="app-footer" class="app-footer">
+        <div class="footer-inner">
+          <details class="footer-aeo">
+            <summary class="footer-aeo-summary">NEON TIMEとは？（クイックサマリー） · よくある質問（FAQ）</summary>
+            <p class="footer-aeo-copy">NEON TIMEは、KING OF TIMEのような日本のクラウド勤怠管理ワークフローを、高速・モダン・インストール可能なフルスクリーンPWAとして実装したWebアプリケーションです。</p>
+            <dl class="footer-faq-dl">
+              <dt>NEON TIMEはKING OF TIMEと同じように使えますか？</dt>
+              <dd>はい。Myレコーダーでの出退勤・休憩打刻、GPS位置情報記録、月次タイムカード自動集計、カスタムシフトパターンと予実管理、打刻修正・残業・休暇の申請承認ワークフロー、勤怠確認・月次締め、CSV出力、リアルタイム勤務状況確認まで、主要ワークフローを直感的なモダンUIで再現しています。</dd>
+              <dt>Google One Tapでログインするとデータはどこに保存されますか？</dt>
+              <dd>GitHub Pages上の静的PWAとして動作するため、Google One Tapはブラウザ内のIdentity Services (FedCM対応) でプロフィール（氏名・メール・アイコン・sub ID）を取得し、勤怠データは端末のlocalStorageへユーザー単位でローカル保存されます。外部サーバーへの送信は行いません。</dd>
+              <dt>深夜22時〜翌朝5時をまたぐ夜勤シフトも正しく計算できますか？</dt>
+              <dd>はい。退勤時刻が出勤時刻より前の場合は翌日終了（日跨ぎ）として自動判定し、22:00〜05:00の深夜労働時間から深夜帯の休憩時間を差し引いた正確な分数を算出します。</dd>
+              <dt>オフライン環境やスマートフォンでもフルスクリーンPWAとして使えますか？</dt>
+              <dd>はい。Service Workerとmanifest.webmanifestにより、iOS/Android/PCのホーム画面に追加するとフルスクリーン（非対応OSではスタンドアロン）で起動し、オフライン中でも打刻・閲覧・CSV出力が可能です。</dd>
+            </dl>
+          </details>
+          <p class="footer-tagline">NEON TIME — 高速・多言語・ローカルファーストなクラウド勤怠管理PWA</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="more-sheet" class="more-sheet" hidden></div>
+  <nav id="bottom-nav" class="bottom-nav" aria-label="Mobile navigation"></nav>
+  <div id="modal-root" hidden></div>
+  <div id="toast-host" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

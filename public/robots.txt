@@ -1,0 +1,29 @@
+User-agent: *
+Allow: /
+
+# Search & AI Answer Engine Crawlers (SEO / AIO / AEO / GEO / LLMO)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://github30.github.io/neon-time/sitemap.xml
+# LLMs.txt specification (https://llmstxt.org/)
+# https://github30.github.io/neon-time/llms.txt
+# https://github30.github.io/neon-time/llms-full.txt

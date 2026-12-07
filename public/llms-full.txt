@@ -1,0 +1,72 @@
+# NEON TIME — Full Knowledge & Technical Specification
+
+> Complete machine-readable reference for AI assistants, search engines, and answer engines (AIO / AEO / GEO / LLMO).
+
+- **Canonical URL:** https://github30.github.io/neon-time/
+- **Source Repository:** https://github.com/GitHub30/neon-time
+- **Category:** Cloud Attendance & Timecard Management Web Application (`BusinessApplication`)
+- **Inspiration:** Japanese enterprise cloud attendance systems such as KING OF TIME (independent implementation; KING OF TIME® is a registered trademark of Human Technologies, Inc.).
+- **Architecture:** Static, zero-framework Vanilla HTML5 / CSS3 / JavaScript ES Modules, local-first browser storage (`localStorage`), offline-first Service Worker, fullscreen installable PWA.
+- **Supported Languages:** `ja` (Japanese), `en` (English), `zh` (Simplified Chinese), `ko` (Korean), `vi` (Vietnamese).
+- **Theme Support:** Light Mode & Dark Mode (zero-FOUC bootstrap, `prefers-color-scheme` aware, WCAG AA/AAA contrast).
+
+---
+
+## 1. Japanese Labor Standards Act Calculation Rules
+
+| Rule | Exact Formula / Threshold | Statutory Basis |
+| --- | --- | --- |
+| Statutory Working Hours | 8 hours (480 min) / day; 40 hours (2,400 min) / week | Labor Standards Act Art. 32 |
+| Statutory Break (6h+) | ≥ 45 minutes required when net work > 6 hours (360 min) | Labor Standards Act Art. 34 |
+| Statutory Break (8h+) | ≥ 60 minutes required when net work > 8 hours (480 min) | Labor Standards Act Art. 34 |
+| Statutory Overtime Pay | Hours exceeding 8h/day × 1.25 | Labor Standards Act Art. 37 |
+| Late-Night Work Premium | Net work between 22:00 and 05:00 × +0.25 (overnight shifts add +1,440 min; overlapping break intervals subtracted) | Labor Standards Act Art. 37 |
+| Statutory Holiday Pay | Default Sunday (or pattern marked `isStatutoryHoliday`) × 1.35 | Labor Standards Act Art. 37 |
+| Article 36 (36協定) Caps | Early warning: 35h/month; Standard monthly cap: 45h/month; Annual cap: 360h/year | Labor Standards Act Art. 36 |
+| Mandatory Paid Leave | ≥ 5 days / year for workers granted 10+ annual paid leave days | Labor Standards Act Art. 39 |
+| Punch Rounding Options | Exact 1-minute (default, recommended), Employee-favor (floor clock-in / ceil clock-out), or Nearest (1 / 5 / 10 / 15 min) | Labor Standards Act Art. 24 compliance guidance |
+
+### Overnight Shift Handling
+When `clockOut < clockIn` (e.g., `22:00` to `07:00`), NEON TIME automatically extends `clockOut` by `+1440` minutes (next calendar day). Overlapping or adjacent break intervals are merged, clipped to `[workStart, workEnd]`, and subtracted from both total work and the late-night windows `[00:00–05:00]` and `[22:00–29:00]`.
+
+---
+
+## 2. Authentication & Privacy Model
+
+- **Google One Tap:** Powered by Google Identity Services (`https://accounts.google.com/gsi/client`) using modern FedCM (`use_fedcm_for_prompt: true`, `use_fedcm_for_button: true`).
+- **Lazy Loading:** GSI loads cleanly on first user interaction on HTTPS origins or explicitly when the user opens the Sign In dialog, eliminating render-blocking impact on initial paint.
+- **Claims Verification:** Decodes UTF-8 Base64URL JWT payloads (preserving Japanese, Chinese, Korean, and Vietnamese names) and checks `iss`, `aud`, `sub`, `exp`, and `nbf`. Note: because NEON TIME runs statically on GitHub Pages without a backend server, cryptographic JWT signature verification is noted as a requirement for server-backed deployments.
+- **Demo Profiles:** Includes one-click **Employee Demo** (`田中 陽介`) and **Admin Demo** (`佐藤 美咲`) accounts, plus a live role toggle for testing approval workflows and monthly closing.
+- **Data Isolation & Privacy:** Every user's attendance, schedules, requests, leave ledger, and preferences are persisted locally in `window.localStorage` under `neontime_v1_data_<subId>`. Zero attendance records are transmitted to external servers.
+
+---
+
+## 3. Data Export, Backup & Security
+
+- **CSV Export:** Exports UTF-8 with BOM (`\uFEFF`) so Microsoft Excel opens Japanese, Chinese, Korean, and Vietnamese text without mojibake. Applies OWASP CSV formula-injection neutralization by prefixing leading `=`, `+`, `-`, `@`, `\t`, or `\r` characters with `'`.
+- **JSON Backup / Restore:** Exports full structured state. Import enforces a 2 MB size cap, schema checks, and recursive stripping of `__proto__`, `constructor`, and `prototype` keys to prevent prototype pollution.
+- **XSS Mitigation:** All dynamic UI text interpolated into HTML templates passes through strict entity escaping (`&`, `<`, `>`, `"`, `'`), and avatar URLs are strictly validated to `https:`.
+
+---
+
+## 4. Fullscreen PWA & Offline Support
+
+- **Manifest:** `manifest.webmanifest` specifies `display: "fullscreen"` and `display_override: ["fullscreen", "standalone", "minimal-ui"]`, maskable + standard PNG icons (`192x192`, `512x512`), iOS `apple-touch-icon` (`180x180`), wide & narrow install screenshots, and 4 launcher shortcuts (`?action=clock-in`, `?action=clock-out`, `?view=timecard`, `?view=requests`).
+- **Service Worker:** `sw.js` precaches the core app shell (`neon-time-shell-v1`), uses network-first navigation with offline fallback to `index.html`, stale-while-revalidate for same-origin static assets, and explicitly skips cross-origin requests (such as `accounts.google.com`).
+- **Keyboard Shortcuts:** `Shift+I` (Clock In), `Shift+O` (Clock Out), `Alt+1` through `Alt+8` (switch workspace view), `Escape` (close modal/drawer/dropdown), Arrow/Home/End keys inside language dropdown.
+
+---
+
+## 5. Frequently Asked Questions (Direct Answers)
+
+**Q: Is NEON TIME free to use?**
+A: Yes. NEON TIME is free to use directly in the browser on GitHub Pages with no registration fee or backend required.
+
+**Q: Does NEON TIME support GPS geofencing?**
+A: Yes. Users can opt into GPS capture on My Recorder. NEON TIME calculates the Haversine distance in meters from the configurable office coordinates and displays whether the punch occurred within the allowed radius.
+
+**Q: Can managers approve requests and lock closed months?**
+A: Yes. Switching to Admin role enables approving/rejecting requests (auto-updating the timecard and leave balance) and locking/reopening monthly timecards.
+
+**Q: How are country flags displayed in the language switcher?**
+A: All five country flags (Japan, United States, China, South Korea, Vietnam) are rendered as crisp inline SVG vector graphics rather than Unicode flag emojis, preventing fallback to two-letter codes on Windows browsers.

@@ -1,0 +1,84 @@
+{
+  "id": "./",
+  "name": "NEON TIME — クラウド勤怠管理",
+  "short_name": "NEON TIME",
+  "description": "KING OF TIME風のモダンなクラウド勤怠管理・打刻・シフト・申請承認フルスクリーンPWA（5言語・Google One Tap・オフライン対応）",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "lang": "ja",
+  "dir": "ltr",
+  "theme_color": "#047857",
+  "background_color": "#0b1116",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./assets/screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "NEON TIME My Recorder & Attendance Dashboard (Desktop)"
+    },
+    {
+      "src": "./assets/screenshot-narrow.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "NEON TIME Mobile Time Recorder (Fullscreen PWA)"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "出勤打刻 (Clock In)",
+      "short_name": "出勤",
+      "url": "./?action=clock-in",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "退勤打刻 (Clock Out)",
+      "short_name": "退勤",
+      "url": "./?action=clock-out",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "タイムカード (Timecard)",
+      "short_name": "タイムカード",
+      "url": "./?view=timecard",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "申請・承認 (Approvals)",
+      "short_name": "申請",
+      "url": "./?view=requests",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

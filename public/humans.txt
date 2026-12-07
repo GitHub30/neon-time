@@ -1,0 +1,9 @@
+/* TEAM */
+Product: NEON TIME
+Repository: https://github.com/GitHub30/neon-time
+Location: Tokyo, Japan
+
+/* SITE */
+Last update: 2026-12-07
+Languages: Japanese, English, Simplified Chinese, Korean, Vietnamese
+Standards: HTML5, CSS3, ES2022, WAI-ARIA 1.2, Schema.org JSON-LD, Web App Manifest, Service Worker, llms.txt
